@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Aadil - Data Analyst | Power BI | SQL | Healthcare Analytics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #151933;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --text-primary: hwb(0 100% 0%);
+            --text-secondary: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.5);
+            --border: rgba(99, 102, 241, 0.2);
+            --personal-bg-light: rgba(25, 35, 50, 0.7);
+            --personal-bg-dark: rgba(15, 20, 30, 0.9);
+            --personal-accent-light: #4CAF50;
+            --personal-accent-dark: #388E3C;
+            --personal-text-highlight: #FFD700;
+        }
+
+        body.light-mode {
+            --bg-primary: #f0f2f5;
+            --bg-secondary: #ffffff;
+            --accent: #1a73e8;
+            --accent-hover: #4285f4;
+            --text-primary: #333333;
+            --text-secondary: #1A1A1A;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --border: rgba(26, 115, 232, 0.2);
+            --personal-bg-light: rgba(255, 255, 255, 0.9);
+            --personal-bg-dark: rgba(235, 255, 240, 0.9);
+            --personal-accent-light: #038407;
+            --personal-accent-dark: #388E3C;
+            --personal-text-highlight: #FFC107;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(120deg, #0a0e27 0%, #1f2a57 40%, #151933 75%, #0a0e27 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        body.light-mode {
+            background: linear-gradient(135deg, #e0f7e9 0%, #a8d5a3 50%, #d0f0c0 100%);
+        }
+
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .orb1 {
+            width: 400px;
+            height: 400px;
+            background: var(--personal-accent-light);
+            top: -200px;
+            right: -100px;
+        }
+	.project-card p {
+    		text-align: justify;
+    		text-justify: inter-word;
+    		line-height: 1.8;
+    		margin-top: 10px;
+	}
+
+        .orb2 {
+            width: 300px;
+            height: 300px;
+            background: #FF6347;
+            bottom: -150px;
+            left: -100px;
+            animation-delay: -5s;
+        }
+
+        .orb3 {
+            width: 350px;
+            height: 350px;
+            background: #8A2BE2;
+            top: 50%;
+            right: 10%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        nav {
+            background: var(--personal-bg-dark);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.5s ease;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+            order: 1;
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            background: var(--personal-accent-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: white;
+            transition: background 0.5s ease;
+            overflow: hidden;
+        }
+
+        .logo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .name-title h3 {
+            font-size: 2.0rem;
+            margin-bottom: 0.2rem;
+            color: var(--text-primary);
+            transition: color 0.5s ease;
+        }
+
+        .name-title p {
+            color: var(--text-secondary);
+            font-size: 1.9rem;
+            transition: color 0.5s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+            justify-content: center;
+            flex-grow: 1;
+            order: 2;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 0.9rem;
+            border-radius: 100px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        /* ACTIVE NAV ITEM GLOW EFFECT */
+        .nav-links a.active {
+            position: relative;
+            background: #4CAF50;        /* green fill */
+            color: #fff;
+            padding: 0.55rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow:
+                0 4px 12px rgba(0,0,0,0.25),     /* soft shadow */
+                inset 0 4px 12px rgba(255,255,255,0.4); /* inner glow */
+        }
+
+/* Outer Glow Ring */
+        .nav-links a.active::before {
+            content: "";
+            position: absolute;
+            left: -6px;
+            right: -6px;
+            top: -6px;
+            bottom: -6px;
+            border-radius: 60px;
+            border: 2px solid rgba(76,175,80,0.8);
+            filter: blur(8px);
+            z-index: -1;
+        }
+
+/* Hover Effect (Optional – makes it smooth) */
+        .nav-links a:hover:not(.active) {
+            color: #fff;
+            background: rgba(76,175,80,0.25);
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+            order: 3;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--text-secondary);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border);
+        }
+
+        .toggle-switch.active {
+            background: var(--personal-accent-light);
+            border-color: var(--personal-accent-dark);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(30px);
+        }
+
+        .toggle-icons {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: absolute;
+            top: 50%;
+            left: 4px;
+            right: 4px;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            pointer-events: none;
+        }
+
+        .toggle-icon {
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .toggle-switch.active .sun-icon {
+            opacity: 0.3;
+        }
+
+        .toggle-switch.active .moon-icon {
+            opacity: 1;
+        }
+
+        .toggle-switch:not(.active) .sun-icon {
+            opacity: 1;
+        }
+
+        .toggle-switch:not(.active) .moon-icon {
+            opacity: 0.3;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-primary);
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            order: 4;
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding:5rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            min-height: auto;
+            word-break: break-word;
+        }
+
+        .typing-container {
+            display: inline-block;
+            position: relative;
+        }
+
+        .typing-text {
+            opacity: 1;
+        }
+
+        .cursor {
+            display: inline-block;
+            background-color: var(--personal-accent-light);
+            width: 3px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .hero p.subtitle {
+            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+            padding: 0 0.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .tag-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 3rem 0;
+            padding: 0 1rem;
+            width: 100%;
+        }
+
+        .tag-card {
+            background: var(--personal-bg-light);
+            border: 2.5px solid var(--border);
+            padding: 1.5rem 2rem;
+            border-radius: 100px;
+            text-align: center;
+            flex: 1 1 250px;
+            max-width: 350px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .tag-card i {
+            font-size: 1rem;
+            color: var(--personal-accent-light);
+            margin-right: 0.5rem;
+        }
+
+        .tag-card h4 {
+            font-size: 1rem;
+            font-weight: normal;
+            color: var(--text-primary);
+            display: inline;
+        }
+
+        .tag-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--personal-accent-light);
+            box-shadow: 0 12px 30px rgba(76, 175, 80, 0.25);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 1rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            background: var(--personal-accent-light);
+            color: white;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            background: var(--personal-accent-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+        }
+
+        .hero-description {
+            max-width: 800px;
+            margin: 2rem auto;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1rem;
+            transition: color 0.5s ease;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            word-break: break-word;
+            padding: 0 0.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--text-primary);
+            transition: color 0.5s ease;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--personal-accent-light);
+            transition: background 0.5s ease;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: var(--personal-bg-light);
+            border: 2.5px solid var(--border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: var(--personal-accent-light);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.1);
+        }
+
+        .skill-category h3 {
+            color: var(--personal-accent-light);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            color: var(--text-secondary);
+            padding: 0.3rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .skill-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--personal-accent-light);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 1rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 70px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 22px;
+            top: 8px;
+            width: 16px;
+            height: 16px;
+            background: var(--personal-accent-light);
+            border: 3px solid var(--bg-primary);
+            border-radius: 50%;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover .timeline-dot {
+            transform: scale(1.3);
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+        }
+
+        .timeline-content {
+            background: var(--personal-bg-light);
+            border: 2.5px solid var(--border);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            border-color: var(--personal-accent-light);
+        }
+
+        .company-name {
+            color: var(--personal-accent-light);
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .job-period {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .education-grid, .blogs-grid, .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .education-card, .blog-card, .recommendation-card {
+            background: var(--personal-bg-light);
+            border: 2.5px solid var(--border);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .education-card:hover, .blog-card:hover, .recommendation-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--personal-accent-light);
+        }
+
+        .blog-card {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .degree, .blog-title, .recommender-name {
+            color: var(--personal-accent-light);
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .institution, .blog-date, .recommender-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .grade, .recommendation-text {
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .contact-info {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border: 2.5px solid var(--border);
+            border-radius: 100px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .contact-links a:hover {
+            background: var(--personal-accent-light);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.7rem 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            margin-top: 4rem;
+            font-size: 1.2rem;
+        }
+
+        .education-grid, .blogs-grid, .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+/* ============================
+   UNIVERSAL PILL / GLOW CARD EFFECT
+============================ */
+        .glow-card {
+            position: relative;
+            background: rgba(255,255,255,0.03);
+            border-radius: 22px;
+            padding: 1.8rem;
+            border: 1.5px solid rgba(255,255,255,0.06);
+            backdrop-filter: blur(14px);
+            color: var(--text-primary);
+            transition: all 0.35s ease;
+            box-shadow: inset 0 -6px 15px rgba(0,0,0,0.35),
+                0 10px 25px rgba(0,0,0,0.25);
+            overflow: visible;
+        }
+
+/* inner dark layer */
+        .glow-card::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.25);
+            z-index: -1;
+        }
+
+/* outer neon ring */
+        .glow-card::before {
+            content: "";
+            position: absolute;
+            left: -6px;
+            right: -6px;
+            top: -6px;
+            bottom: -6px;
+            border-radius: 26px;
+            border: 2px solid rgba(99,102,241,0.12);
+            filter: blur(10px);
+            transition: all 0.35s ease;
+        }
+
+/* hover effect */
+        .glow-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+        }
+
+        .glow-card:hover::before {
+            border-color: rgba(76,175,80,0.85);
+            filter: blur(14px);
+        }
+        
+        /* Quote section desktop default */
+.quote-section {
+    position: absolute;
+    top: 1rem;
+    left: 1.5rem;
+    max-width: 260px;
+    z-index: 10;
+}
+
+        @media (max-width: 768px) {
+            /* Quote: stack below heading on mobile */
+.quote-section {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    max-width: 100% !important;
+    margin: 1rem auto 0;
+    padding: 0 1rem;
+}
+
+/* Fix tag-cards wrapping on mobile */
+.tag-cards {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.tag-card {
+    flex: 1 1 140px;
+    max-width: 100%;
+    padding: 0.8rem 1rem;
+}
+.nav-container {
+                height: 70px;
+            }
+
+            .logo-section .name-title {
+                display: none;
+            }
+
+            .logo {
+                width: 45px;
+                height: 45px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: 0.75;
+                transform: translateX(110%);
+                opacity: 0;
+                visibility: hidden;
+                flex-direction: column;
+                background: var(--personal-bg-dark);
+                backdrop-filter: blur(15px);
+                padding: 1rem;
+                gap: 0.6rem;
+                width: min(85vw, 270px);
+                max-height: calc(100vh - 80px);
+                overflow-y: auto;
+                max-width: 280px;
+                border-radius: 14px;
+                border: 2px solid var(--border);
+                transition: transform 0.35s ease, opacity 0.35s ease;
+                z-index: 2000;
+            }
+
+            .nav-links.mobile-open {
+                transform: translateX(0);
+                opacity: 1;
+                visibility: visible;
+                top: 80px;
+                flex-wrap: nowrap;
+                margin-right: 0.5rem;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                width: 100%;
+                padding: 14px 24px;
+                border-radius: 50px;
+                text-align: center;
+                background: var(--personal-bg-light);
+                border: 2px solid var(--border);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                min-height: auto; 
+            }
+            .tag-cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    justify-content: center;
+    padding: 0 0.5rem;
+}
+
+.tag-card {
+    flex: 1 1 calc(50% - 0.75rem);
+    max-width: calc(50% - 0.75rem);
+    min-width: 130px;
+    padding: 0.75rem 1rem;
+    border-radius: 50px;
+}
+
+.tag-card h4 {
+    font-size: 0.85rem;
+}
+
+.tag-card i {
+    font-size: 0.85rem;
+}
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+                min-height: 2.4rem;
+            }
+            .tag-cards {
+    flex-direction: column;
+    align-items: center;
+}
+
+.tag-card {
+    width: 100%;
+    max-width: 320px;
+}
+
+            .tag-cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 0;
+    padding: 0 1rem;
+}
+
+.tag-card {
+    width: 100%;
+    max-width: 300px;
+    padding: 0.75rem 1.25rem;
+    border-radius: 50px;
+    flex: unset;
+}
+
+.tag-card h4 {
+    font-size: 0.82rem;
+}
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orb orb1"></div>
+    <div class="bg-orb orb2"></div>
+    <div class="bg-orb orb3"></div>
+
+    <nav class="nav-glow">
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="aadil.jpg" alt="Aadil Logo" class="logo-image">
+                </div>    
+                <div class="name-title">
+                    <h3>Mohammed Aadil</h3>
+                    <p>Data Analyst</p>
+                </div>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="active">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Project</a></li>
+                
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="theme-toggle">
+                <div class="toggle-switch" id="theme-toggle-switch">
+                    <div class="toggle-slider"></div>
+                    <div class="toggle-icons">
+                        <span class="toggle-icon sun-icon">☀️</span>
+                        <span class="toggle-icon moon-icon">🌙</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <section class="hero" id="about">
+        <h1>
+            <div class="typing-container">
+                <span id="typingText" class="typing-text"></span>
+                <span id="cursor" class="cursor"></span>
+            </div>
+        </h1>
+        <p class="subtitle">Data Analyst | Healthcare Analyst | Market Analyst</p>
+        <div class="quote-section" style="
+            position: absolute;
+            top: 1rem;
+            left: 0.1rem;
+            max-width: 260px;
+            z-index: 10;
+">
+    <div class="quote-card glow-card" style="
+        border-left: 4px solid var(--personal-accent-light);
+        text-align: left;
+        padding: 1.5rem 2rem;
+        border-radius: 19px;
+        background: rgba(0, 0, 0, 0);
+        backdrop-filter: blur(9px);
+    ">
+        <span style="font-size:1rem; line-height:0.1; color:var(--personal-accent-light); opacity:0.5; display:block; margin-bottom:0rem; font-family:Georgia,serif;">"</span>
+        <p style="font-size:0.95rem; font-style:italic; color:var(--text-primary); ">
+            I don't predict the future , analyze the patterns..
+        </p>
+        <span style="font-size:0.75rem; color:var(--personal-accent-light); font-weight:700; letter-spacing:0.02em; text-transform:propercase;"></span>
+    </div>
+</div>
+        <div class="tag-cards">
+            <div class="tag-card glow-card"> 
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>Trichy, Tamil Nadu</h4>
+            </div>
+            <div class="tag-card glow-card">
+                <i class="fas fa-briefcase"></i>
+                <h4>3+ Years Experience</h4>
+            </div>
+            <div class="tag-card glow-card">
+                <i class="fas fa-coins"></i>
+                <h4>Data & Business Analyst</h4>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="resume.pdf" download="resume.pdf" class="btn btn-secondary">
+            <i class="fas fa-file-pdf"></i>View Portfolio
+            </a>
+        </div>  
+        <p class="hero-description">
+            Data Analyst with experience in healthcare and operations analytics, specializing in data visualization, reporting, and business intelligence. Skilled in Power BI, SQL, Advanced Excel, and Zoho Analytics for transforming complex datasets into actionable insights. Strong ability to analyze operational performance, support strategic planning, and develop dashboards that improve decision-making. Adept at collaborating with cross-functional teams to drive efficiency and business growth.
+        </p>
+    </section>
+        
+    <section class="section" id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category glow-card">
+                <h3>Data Visualization Tool</h3>
+                <ul class="skill-list">
+                    <li>Microsoft Power BI</li>
+                    <li>Zoho Analystics</li>
+                    <li>Google Looker Studio</li>
+                 </ul>
+            </div>    
+            <div class="skill-category glow-card">
+                <h3>Tools & Platforms</h3>
+                <ul class="skill-list">
+                    <li>Microsoft 365</li>
+		    <li>Advance Excel (Pivot Table, Charts, Power Query, VBA Macros)</li>
+                    <li>Salesforce CRM</li>
+                    <li>Zoho Suite (Zoho CRM, Zoho Sheet, Project)</li>
+                </ul>
+            </div>
+            <div class="skill-category glow-card">
+                <h3>Technical Skills</h3>
+                <ul class="skill-list">
+                    <li>Dashboard Development</li>
+                    <li>KPI Reporting</li>
+                    <li>Forecasting & Trend Analysis</li>
+                    <li>Data Cleaning</li>
+                    <li>Data Validation</li>
+                </ul>
+            </div>
+            <div class="skill-category glow-card">
+                <h3>Core Competencies</h3>
+                <ul class="skill-list">
+                    <li>Strategic Decision-Making</li>
+                    <li>Critical Problem Solving</li>
+                    <li>Cross-functional Collaboration</li>
+                    <li>Process Optimization</li>
+                    <li>Adaptability & Agility</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="experience">
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content glow-card">
+                    <div class="timeline-dot"></div>
+                    <div class="company-name">Apollo Specialty Hospital, Trichy</div>
+                    <div class="job-title">Data Analyst</div>
+                    <div class="job-period">Nov 2024 - Present</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content glow-card">
+                    <div class="timeline-dot"></div>
+                    <div class="company-name">Tzar Industries Pvt. Ltd.</div>
+                    <div class="job-title">Project Management - Junior Executive</div>
+                    <div class="job-period">Nov 2023 - Oct 2024</div>
+                </div>
+            </div>
+            </div>
+    </section>
+
+    <section class="section" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="education-grid">
+            <div class="education-card glow-card">
+                <div class="degree">Master of Computer Science</div>
+                <div class="institution">Jamal Mohamed College</div>
+                <div class="grade">Grade: 75% | Year: 2023</div>
+            </div>
+            <div class="education-card glow-card">
+                <div class="degree">Bachelor of Computer Science</div>
+                <div class="institution">Jamal Mohamed College</div>
+                <div class="grade">CGPA: 7.7 | Year: 2021</div>
+            </div>
+            
+        </div>
+    </section>
+
+    
+
+
+    <section class="section" id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="recommendations-grid">
+            <div class="recommendation-card glow-card">
+		<div class="project-card">
+                <div class="recommender-name">Healthcare Market Analysis</div>
+                <div class="recommendation-text">
+                    Conducted a comprehensive market analysis of the healthcare ecosystem across Tiruchirappalli and surrounding districts to evaluate hospital market share, patient referral patterns, and competitive positioning. Collected and analyzed data from multiple hospitals, referral sources, and geographic regions to identify patient movement trends and key growth opportunities. Developed interactive dashboards and reports to track specialty-wise performance, referral contributions, and catchment area penetration. The insights supported strategic planning, marketing initiatives, and business development efforts, enabling data-driven decisions to strengthen Apollo Hospitals' market presence and patient acquisition strategies..
+                </div>
+		</div>
+            </div>  
+            <div class="recommendation-card glow-card">
+                <div class="recommender-name">Hospital Operations Dashboard</div>
+                <div class="recommendation-text">
+                   Designed and implemented executive-level dashboards to track critical hospital performance indicators such as occupancy rates, patient flow, admission-to-discharge cycles, and department-wise utilization. Leveraged Power BI, SQL, and Excel to transform complex healthcare data into interactive reports and visualizations. Enabled hospital leadership to monitor operational efficiency, identify trends, improve resource allocation, and support data-driven decisions that enhanced patient experience and organizational performance.
+                </div>
+            </div>     
+            <div class="recommendation-card glow-card">
+                <div class="recommender-name">Referral Analytics & ROI Dashboard</div>
+                <div class="recommendation-text">
+                    Designed and developed a comprehensive referral analytics dashboard to assess doctor referral performance, patient conversion rates, and referral source ROI. Integrated patient, revenue, and referral data to provide visibility into referral trends, specialty-wise contributions, and geographic referral distribution. Enabled hospital leadership and marketing teams to identify top-performing referral partners, improve resource allocation, and implement targeted growth strategies that enhanced patient acquisition and business performance.
+                </div>
+            </div>
+             
+           
+           
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-info">
+            <p class="hero-description">
+               Whether it's data analytics, Power BI dashboards, SQL, healthcare analytics, or business intelligence solutions, I'd be happy to connect and discuss how data can drive better business decisions.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:aadil.durafit@gmail.com">
+                    <i class="fas fa-envelope"></i> Email
+                </a>
+                <a href="tel:+919500752482">
+                    <i class="fas fa-phone-alt"></i> +91 95007 52482
+                </a>
+                <a href="https://www.linkedin.com/in/mohammed-aadil-11241521a/in/rajesh-kanna-rr-97b4961a4/" target="_blank">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed by Aadil <span style="color: red; font-size: 1.1em;"></span></p>
+    </footer>
+
+    <script>
+        function typeWriter(text, elementId, speed, callback) {
+            const element = document.getElementById(elementId);
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            type();
+        }
+
+        function typeWriterWithColor(text, elementId, delay, color, callback) {
+            const element = document.getElementById(elementId);
+            let i = 0;
+            const span = document.createElement('span');
+            span.style.color = color;
+            element.appendChild(span);
+            
+            function typing() {
+                if (i < text.length) {
+                    span.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typing, delay);
+                } else {
+                    if (callback) callback();
+                }
+            }
+            typing();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const typingText = document.getElementById('typingText');
+            const cursor = document.getElementById('cursor');
+
+            if (typingText && cursor) {
+                setTimeout(() => {
+                    typeWriter("Hi, I'm ", 'typingText', 100, () => {
+                        typeWriterWithColor("Mohammed Aadil", 'typingText', 100, 'var(--personal-accent-light)', () => {
+                            setTimeout(() => {
+                                cursor.style.display = 'none';
+                            }, 1500);
+                        });
+                    });
+                }, 500);
+            }
+
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        // Close mobile menu if open
+                        navLinks.classList.remove('mobile-open');
+                        mobileMenuBtn.innerHTML = '☰';
+                    }
+                });
+            });
+
+            // Active nav link on scroll
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const sections = document.querySelectorAll('section[id]');
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').slice(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '0';
+                        entry.target.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.skill-category, .timeline-item, .education-card, .blog-card, .recommendation-card').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Theme toggle (FIXED)
+const toggleSwitch = document.getElementById('theme-toggle-switch');
+
+function applyTheme(theme) {
+    if (theme === 'light') {
+        document.body.classList.add('light-mode');
+        toggleSwitch.classList.remove('active');
+    } else {
+        document.body.classList.remove('light-mode');
+        toggleSwitch.classList.add('active');
+    }
+}
+
+function toggleTheme() {
+    const currentTheme = localStorage.getItem('theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('theme', newTheme);
+    applyTheme(newTheme);
+}
+
+// ✅ SAFE DEFAULT LOAD
+const savedTheme = localStorage.getItem('theme') || 'dark';
+localStorage.setItem('theme', savedTheme);
+applyTheme(savedTheme);
+
+toggleSwitch.addEventListener('click', toggleTheme);
+
+
+            // Mobile menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('mobile-open');
+                mobileMenuBtn.innerHTML = navLinks.classList.contains('mobile-open') ? '✕' : '☰';
+            });
+
+            // Close mobile menu on outside click
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.nav-container')) {
+                    navLinks.classList.remove('mobile-open');
+                    mobileMenuBtn.innerHTML = '☰';
+                }
+            });
+
+            // Close mobile menu on resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    navLinks.classList.remove('mobile-open');
+                    mobileMenuBtn.innerHTML = '☰';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
